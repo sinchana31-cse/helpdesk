@@ -1,0 +1,72 @@
+<style>
+  body {
+    background-color: #f0f4ff;
+    font-family: Arial;
+    text-align: center;
+  }
+  h1 {
+    color: rgb(139, 39, 0);
+  }
+  button {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+  }
+</style>
+
+<h1>HelpDesk Pro</h1>
+<input id="problem" placeholder="Type your problem">
+<button onclick="addTicket()">Raise a ticket</button>
+<ul id="list"></ul>
+
+<script>
+ let tickets = [];
+
+ function showTickets() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  for (const t of tickets) {
+    const item = document.createElement('li');
+    item.textContent = t.title + ' - ' + t.status + ' ';
+
+    if (t.status === 'Open') {
+      const btn = document.createElement('button');
+      btn.textContent = 'Close';
+      btn.onclick = function () {
+        t.status = 'Closed';
+        showTickets();
+      };
+      item.appendChild(btn);
+    }
+    const del = document.createElement('button');
+    del.textContent = 'Delete';
+    del.style.backgroundColor = 'crimson';
+    del.onclick = function () {
+    tickets.splice(tickets.indexOf(t),1);
+    showTickets();
+    };
+item.appendChild(del);
+    list.appendChild(item);
+  }
+}
+
+  function addTicket() {
+  const box = document.getElementById('problem');
+  if (box.value === '') return;
+
+  fetch('/api/tickets', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: box.value })
+  })
+    .then(res => res.json())
+    .then(ticket => {
+      tickets.push(ticket);
+      box.value = '';
+      showTickets();
+    });
+}                  // draw when the page opens
+</script>
