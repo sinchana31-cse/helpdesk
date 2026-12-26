@@ -1,0 +1,36 @@
+<style>
+  body {
+    background-color: #f0f4ff;
+    font-family: Arial;
+    text-align: center;
+  }
+  h1 {
+    color: rgb(139, 39, 0);
+  }
+  button {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+  }
+</style>
+
+<h1>HelpDesk Pro</h1>
+<p>Tell us your problem.</p>
+
+<input id="problem" placeholder="Type here">
+<button onclick="addTicket()">Raise a ticket</button>
+
+<ul id="list"></ul>
+
+<script>
+  function addTicket() {
+    if (document.getElementById('problem').value === '') return;
+        const box = document.getElementById('problem');
+        const item = document.createElement('li');
+        item.textContent = box.value;
+        document.getElementById('list').appendChild(item);
+        box.value = '';
+  }
+</script>
