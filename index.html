@@ -17,20 +17,35 @@
 </style>
 
 <h1>HelpDesk Pro</h1>
-<p>Tell us your problem.</p>
-
-<input id="problem" placeholder="Type here">
+<input id="problem" placeholder="Type your problem">
 <button onclick="addTicket()">Raise a ticket</button>
-
 <ul id="list"></ul>
 
 <script>
-  function addTicket() {
-    if (document.getElementById('problem').value === '') return;
-        const box = document.getElementById('problem');
-        const item = document.createElement('li');
-        item.textContent = box.value;
-        document.getElementById('list').appendChild(item);
-        box.value = '';
+  const tickets = [
+    { title: 'Wi-Fi not working', status: 'Open' },
+    { title: 'Mouse broken', status: 'Closed' }
+  ];
+
+  function showTickets() {
+    const list = document.getElementById('list');
+    list.innerHTML = '';              // wipe the old picture
+
+    for (const t of tickets) {
+      const item = document.createElement('li');
+      item.textContent = t.title + ' - ' + t.status;
+      list.appendChild(item);
+    }
   }
+
+  function addTicket() {
+    const box = document.getElementById('problem');
+    if (box.value === '') return;
+
+    tickets.push({ title: box.value, status: 'Open' });
+    box.value = '';
+    showTickets();                    // draw again
+  }
+
+  showTickets();                      // draw when the page opens
 </script>
