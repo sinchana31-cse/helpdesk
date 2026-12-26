@@ -36,18 +36,18 @@
       const btn = document.createElement('button');
       btn.textContent = 'Close';
       btn.onclick = function () {
-        t.status = 'Closed';
-        showTickets();
-      };
+  fetch('/api/tickets/' + t.id, { method: 'PATCH' })
+    .then(() => { t.status = 'Closed'; showTickets(); });
+};
       item.appendChild(btn);
     }
     const del = document.createElement('button');
     del.textContent = 'Delete';
     del.style.backgroundColor = 'crimson';
     del.onclick = function () {
-    tickets.splice(tickets.indexOf(t),1);
-    showTickets();
-    };
+  fetch('/api/tickets/' + t.id, { method: 'DELETE' })
+    .then(() => { tickets.splice(tickets.indexOf(t), 1); showTickets(); });
+};
 item.appendChild(del);
     list.appendChild(item);
   }
